@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f0e7">
+    <title>THE STASH | 3gger25</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --paper: #f3f0e7;
+            --surface: #fffdf7;
+            --ink: #202927;
+            --muted: #59635e;
+            --green: #165c50;
+            --green-dark: #10483f;
+            --blue: #315f7b;
+            --coral: #e56c4b;
+            --yellow: #e7bd53;
+            --line: #d7d4c9;
+        }
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            position: relative;
+            min-height: 100vh;
+        }
+
+        body::after {
+            position: absolute;
+            z-index: 9999;
+            inset: 12px;
+            border: 12px solid transparent;
+            border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M0 10 Q7.5 0 15 10 T30 10 T45 10 T60 10 M0 50 Q7.5 40 15 50 T30 50 T45 50 T60 50 M10 0 Q0 7.5 10 15 T10 30 T10 45 T10 60 M50 0 Q40 7.5 50 15 T50 30 T50 45 T50 60' fill='none' stroke='%23e56c4b' stroke-width='6'/%3E%3C/svg%3E");
+            border-image-slice: 20;
+            border-image-width: 12px;
+            border-image-repeat: round;
+            filter: url("#gooey-frame");
+            content: "";
+            pointer-events: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--paper);
+            background-image: radial-gradient(#d5d0c3 0.7px, transparent 0.7px);
+            background-size: 14px 14px;
+            color: var(--ink);
+            font-family: "Trebuchet MS", "Avenir Next", sans-serif;
+            line-height: 1.65;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .site-header,
+        main,
+        .site-footer {
+            width: min(1080px, calc(100% - 40px));
+            margin-inline: auto;
+        }
+
+        .site-header {
+            min-height: 104px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .brand {
+            color: var(--green-dark);
+            font-size: 0.95rem;
+            font-weight: 900;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        nav a {
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        nav a:hover,
+        nav a:focus-visible {
+            color: var(--coral);
+        }
+
+        .site-header nav a.water-btn {
+            color: var(--green-dark);
+        }
+
+        .site-header nav a.water-btn .liquid {
+            background: var(--green-dark);
+        }
+
+        .site-header nav a.water-btn:hover,
+        .site-header nav a.water-btn:focus-visible {
+            color: var(--coral);
+        }
+        .hero {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(220px, 0.55fr);
+            align-items: center;
+            gap: 48px;
+            overflow: hidden;
+            margin-top: 32px;
+            padding: clamp(32px, 7vw, 76px);
+            border-radius: 6px;
+            background-color: var(--green);
+            background-image: linear-gradient(135deg, transparent 72%, rgba(255, 255, 255, 0.06) 72%);
+            color: #537f9a;
+        }
+
+        .eyebrow,
+        .section-kicker {
+            margin: 0 0 12px;
+            color: var(--yellow);
+            font-size: 0.76rem;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0;
+        }
+
+        h1,
+        h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.1;
+        }
+
+        h1 {
+            margin-bottom: 14px;
+            font-size: clamp(3.2rem, 8vw, 6.4rem);
+            font-weight: 700;
+        }
+
+        h1 span {
+            color: var(--yellow);
+        }
+
+        .hero-copy {
+            max-width: 470px;
+            margin-bottom: 26px;
+            color: #e5eee8;
+            font-size: 1.08rem;
+        }
+
+        .hero-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px 20px;
+            font-size: 0.92rem;
+        }
+
+        .hero-links a {
+            color: #fffdf7;
+            font-weight: 800;
+            text-underline-offset: 4px;
+        }
+
+        .hero-links a:hover {
+            color: var(--yellow);
+        }
+
+        .hero-note {
+            padding: 24px;
+            border: 1px solid rgba(255, 253, 247, 0.35);
+            border-radius: 4px;
+            background: rgba(10, 48, 41, 0.22);
+        }
+
+        .hero-note strong {
+            display: block;
+            margin-bottom: 12px;
+            color: var(--yellow);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .hero-note blockquote {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.3rem;
+            line-height: 1.45;
+        }
+
+        .hero-note cite {
+            display: block;
+            margin-top: 14px;
+            color: #e5eee8;
+            font-family: "Trebuchet MS", "Avenir Next", sans-serif;
+            font-size: 0.85rem;
+            font-style: normal;
+        }
+
+        .content-section {
+            padding-block: 68px;
+            border-bottom: 1px solid var(--line);
+            scroll-margin-top: 20px;
+        }
+
+        .section-heading {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: end;
+            justify-content: space-between;
+            gap: 12px 24px;
+            margin-bottom: 26px;
+        }
+
+        .section-kicker {
+            margin-bottom: 8px;
+            color: var(--coral);
+        }
+
+        h2 {
+            margin-bottom: 0;
+            font-size: clamp(2rem, 5vw, 3rem);
+        }
+
+        .log-version {
+            margin: 0;
+            padding: 5px 10px;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 0.82rem;
+            font-weight: 800;
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .status-block {
+            --entry-accent: var(--green);
+            position: relative;
+            padding: 22px 24px;
+            border: 1px solid var(--line);
+            border-top: 4px solid var(--entry-accent);
+            border-radius: 4px;
+            background: var(--surface);
+        }
+
+        .status-block::before {
+            position: absolute;
+            top: 0;
+            left: 24px;
+            width: 12px;
+            height: 9px;
+            border-radius: 0 0 50% 50%;
+            background: var(--entry-accent);
+            content: "";
+            pointer-events: none;
+            transform: translateY(var(--drip-offset, 0px))
+                scaleX(var(--drip-width, 1))
+                scaleY(var(--drip-stretch, 1));
+            transform-origin: top center;
+            transition: transform 180ms ease-out;
+        }
+
+        .status-block::after {
+            position: absolute;
+            top: 0;
+            left: 30px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--entry-accent);
+            content: "";
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .status-block.splashing::after {
+            animation: drip-splash 450ms ease-out;
+        }
+
+        @keyframes drip-splash {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.5);
+            }
+
+            20% {
+                opacity: 1;
+                box-shadow: -12px -5px 0 -1px var(--entry-accent),
+                    12px -5px 0 -1px var(--entry-accent);
+                transform: translateY(-2px) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                box-shadow: -12px -5px 0 -1px var(--entry-accent),
+                    12px -5px 0 -1px var(--entry-accent);
+                transform: translateY(-12px) scale(0.4);
+            }
+        }
+
+        .status-block:nth-child(2) {
+            --entry-accent: var(--yellow);
+        }
+
+        .status-block:nth-child(3) {
+            --entry-accent: var(--coral);
+        }
+
+        .status-block:nth-child(4) {
+            --entry-accent: #537f9a;
+        }
+       .status-block:nth-child(5) {
+           --entry-accent: var(--green-dark);
+       }
+        .status-block:nth-child(6) {
+            --entry-accent: var(--yellow);
+        }
+        .status-block:nth-child(7) {
+            --entry-accent: var(--coral);
+        }
+        .status-block:nth-child(8) {
+            --entry-accent: #537f9a;
+        }
+        .status-block:nth-child(9) {
+            --entry-accent: var(--yellow);
+        }
+        .status-block:nth-child(10) {
+            --entry-accent: var(--coral);
+        }
+        .status-block h3 {
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        .status-block ul,
+        .credits-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .status-block li {
+            padding-block: 5px;
+            color: var(--muted);
+        }
+
+        .status-block li + li {
+            border-top: 1px solid #e8e5dc;
+        }
+
+        .signoff {
+            margin: 22px 0 0;
+            color: var(--green-dark);
+            font-weight: 900;
+        }
+
+        .about-copy {
+            max-width: 760px;
+            color: var(--ink);
+            font-size: 1.02rem;
+        }
+
+        .about-copy p:last-child {
+            margin-bottom: 0;
+            color: var(--green-dark);
+            font-weight: 900;
+        }
+
+        .credits-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0 32px;
+        }
+
+        .credits-list li {
+            padding: 11px 0;
+            border-bottom: 1px solid var(--line);
+            color: var(--coral);
+        }
+
+        .credits-list strong {
+            color: var(--ink);
+        }
+        .water-btn-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.water-btn {
+    position: relative;
+    display: inline-flex;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 10px 16px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    color: var(--yellow);
+    text-decoration: none;
+}
+
+.water-btn > span {
+    position: relative;
+    z-index: 2;
+}
+
+.water-btn .liquid {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 0;
+    pointer-events: none;
+    border-radius: 50% 50% 0 0 / 18% 18% 0 0;
+    background: var(--coral);
+    transition: height 0.35s ease;
+}
+
+.water-btn:hover .liquid,
+.water-btn:focus-visible .liquid {
+    height: 140%;
+}
+
+.hero .repository-water-btn .liquid {
+    background: var(--blue);
+}
+
+.hero .code-water-btn .liquid {
+    background: var(--yellow);
+}
+
+.hero .repository-water-btn:hover,
+.hero .repository-water-btn:focus-visible {
+    color: #fffdf7;
+}
+
+.hero .code-water-btn:hover,
+.hero .code-water-btn:focus-visible {
+    color: var(--ink);
+}
+
+.water-btn:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .water-btn .liquid {
+        transition: none;
+    }
+
+    .status-block::before {
+        transition: none;
+    }
+
+    .status-block.splashing::after {
+        animation: none;
+    }
+}
+        .shoutout {
+            grid-column: 1 / -1;
+            margin-top: 20px;
+            padding: 20px 24px;
+            border-left: 4px solid var(--coral);
+            background: #f9e6d9;
+            color: var(--ink) !important;
+            font-weight: 700;
+        }
+
+        .repository-link {
+            display: inline-block;
+            margin-top: 4px;
+            color: var(--green-dark);
+            font-weight: 800;
+            overflow-wrap: anywhere;
+            text-underline-offset: 4px;
+        }
+
+        .feedback-section {
+            padding-block: 68px;
+            scroll-margin-top: 20px;
+        }
+
+        .feedback-section > p {
+            max-width: 560px;
+            margin-block: 12px 24px;
+            color: var(--muted);
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            max-width: 760px;
+        }
+
+        .form-group {
+            display: grid;
+            gap: 7px;
+        }
+
+        .form-group.message-group {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 800;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            border: 1px solid #bcbfb4;
+            border-radius: 3px;
+            padding: 11px 12px;
+            background: var(--surface);
+            color: var(--ink);
+            font: inherit;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: 3px solid rgba(22, 92, 80, 0.2);
+            border-color: var(--green);
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        button {
+            grid-column: 1 / -1;
+            justify-self: start;
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 3px;
+            background: var(--coral);
+            color: #201e1a;
+            font: inherit;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        button:hover,
+        button:focus-visible {
+            background: var(--yellow);
+        }
+
+        form button.water-btn:hover,
+        form button.water-btn:focus-visible {
+            background: var(--coral);
+            color: #fffdf7;
+        }
+
+        form button.water-btn:hover .liquid,
+        form button.water-btn:focus-visible .liquid {
+            background: var(--blue);
+        }
+
+        .site-footer {
+            padding-block: 20px 32px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        .site-footer p {
+            margin: 0;
+        }
+
+        @media (max-width: 680px) {
+            .site-header {
+                align-items: flex-start;
+                flex-direction: column;
+                justify-content: center;
+                gap: 8px;
+                padding-block: 28px 16px;
+            }
+
+            nav {
+                gap: 8px 16px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .status-grid,
+            .credits-list,
+            form {
+                grid-template-columns: 1fr;
+            }
+
+            .shoutout,
+            .form-group.message-group,
+            button {
+                grid-column: auto;
+            }
+
+            .content-section,
+            .feedback-section {
+                padding-block: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+        <filter id="gooey-frame" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="soft-edge" />
+            <feColorMatrix
+                in="soft-edge"
+                values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 8 -2"
+            />
+        </filter>
+    </svg>
+    <header class="site-header">
+        <a class="brand" href="#top">3GGER25 / THE STASH</a>
+        <nav aria-label="Main navigation">
+    <a href="#devlog" class="water-btn">
+        <span>Devlog</span>
+        <div class="liquid"></div>
+    </a>
+    <a href="#about" class="water-btn">
+        <span>About</span>
+        <div class="liquid"></div>
+    </a>
+    <a href="#credits" class="water-btn">
+        <span>Credits</span>
+        <div class="liquid"></div>
+    </a>
+    <a href="#feedback" class="water-btn">
+        <span>Feedback</span>
+        <div class="liquid"></div>
+    </a>
+</nav>
+    </header>
+
+    <main id="top">
+        <section class="hero" aria-labelledby="page-title">
+            <div>
+                <p class="eyebrow">stuff or sum · Devlog 1.3</p>
+                <h1 id="page-title">THE STASH<span>.</span></h1>
+                <p class="hero-copy">Hope nothing broke... cuz i aint gonna fix it</p>
+                <div class="water-btn-links">
+                    <span>Made by 3gger25</span>
+                    <a href="https://https://github.com/3gger25/Game-stash" class="water-btn repository-water-btn">
+                    <span>MY REOPSITORY</span>
+                    <div class="liquid"></div>
+                    </a>
+
+                    <a href="https://github.com/3gger25/3gger25.github.io/blob/main/index.html" class="water-btn code-water-btn">
+                    <span>MY CODE</span>
+                    <div class="liquid"></div>
+                    </a>
+
+                    
+                </div>
+            </div>
+            <aside class="hero-note" aria-label="look a quote">
+                <strong>Quote of the Me</strong>
+                <blockquote>“Coded by ME dw”</blockquote>
+                <cite>—ME</cite>
+            </aside>
+        </section>
+
+        <section class="content-section" id="devlog" aria-labelledby="devlog-title">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">latest devlog</p>
+                    <h2 id="devlog-title">Files log</h2>
+                </div>
+                <p class="log-version">DEVLOG 1.3</p>
+            </div>
+
+            <div class="status-grid">
+                <article class="status-block">
+                    <h3>Finished</h3>
+                    <ul>
+                        <li>Added Random sites and such folder</li>
+                        <li>Added Panzoid</li>
+                        <li>Added Parrot-Unstable-SMP</li>
+                        <li>Added Nel.fun</li>
+                        <li>Added GD Breeze</li>
+                        <li>Updated README.md</li>
+                        
+                    </ul>
+                </article>
+                <article class="status-block">
+                    <h3>Modifications</h3>
+                    <ul>
+                        <li>Modified DEVLOG</li>
+                        <li>Modified The Stash</li>
+                        <li>Modified Videos folder</li>
+                        <li>Modified README.md</li>
+                        <li>Modified Random sites and such folder</li>
+                    </ul>
+                </article>
+                <article class="status-block">
+                    <h3>Work in progress</h3>
+                    <ul>
+                        <li>Game.html</li>
+                        <li>1st.py</li>
+                        <li>test.py</li>
+                    </ul>
+                </article>
+                <article class="status-block">
+                    <h19>Priority list</h19>
+                    <h20>(Top To Bottom)</h20>
+                    <ol>
+                        
+                        <li>Game.html</li>
+                        <li>Finding Games</li>
+                       <li>Finding Videos</li>
+                        <li>Finding fun sites</li>
+                        <li>QOL Updates</li>
+                        <li>Improving on feedback</li>
+                        <li>Taking Requests</li>
+                        <li>Coding Python</li>
+                         </ol>
+                    <p>yo i update this list once every sometimes</p>
+                </article>
+                <article class="status-block">
+                    <h3>Faiures</h3>
+                    <ul>
+                        <li>ME! :)</li>
+                      
+                    </ul>
+                </article>
+                <article class="status-block">
+                    <h3>Successes</h3>
+                    <ul>
+                        <li>Adding New Game Files</li>
+                        <li>Adding New Video Files</li>
+                        <li>Adding New Site Files</li>
+                        <li>Updating website</li>
+                        <li>Updating Credits</li>
+                        <li>Finding New Games,Videos, And Sites</li>
+                    </ul>
+                </article>
+                <article class="status-block">
+                    <h21>Broken</h21>
+                    <ul>
+                        <li>My mind :b</li>
+                    </ul>
+                </article>
+                <article class="status-block">
+                    <h22>Fixed</h22>
+                    <ul>
+                        <li>Web code?</li>
+                    </ul>
+                </article>
+                <article class="status-block">
+                    <h23>Current Requests</h23>
+                    <ol>
+                        <li>Empty, just like my dms XD</li>
+                    </ol>
+                </article>
+                <article class="status-block">
+                    <blockquote>I LOVE DOING ANYTHING!</blockquote>
+                <cite>SD-N</cite>
+                </article>
+            </div>
+            <p class="signoff">End of devlog 1.3. 3gger25 out.</p>
+        </section>
+
+        <section class="content-section" id="about" aria-labelledby="about-title">
+            <p class="section-kicker">Notes ig</p>
+            <h2 id="about-title">Notes</h2>
+            <div class="about-copy">
+                <p>YO! its me 3gger25 I just wanted to say thanks for reading here the fact you even care this much to have read tis far down means a lot to me I have one request if you choose to keep reading please when you are done give me feedback im very new to coding and feedback really helps thanks!!!</p>
+                <p>sorry for my humor if you didnt enjoy it, i like it so BITE ME! if you didnt</p>
+                <p>I got ADHD so you got one update every sometimes based on my hyperfocus that day(jk I wish i could hyperfocus everyday) but i promise ill give yall updates from time to time</p>
+            </div>
+        </section>
+
+        <section class="content-section" id="credits" aria-labelledby="credits-title">
+            <p class="section-kicker">My fingers lwk hurt</p>
+            <h2 id="credits-title">Credits and stuff</h2>
+            <ol class="credits-list">
+                <li><strong>brinleyww:</strong> NSWS</li>
+                <li><strong>paranoidhawk:</strong> Lookouts</li>
+                <li><strong>Yinnotayl:</strong> polytrack modded</li>
+                <li><strong>Krillion dev team:</strong> Krillion</li>
+                <li><strong>Wild Hunt dev team:</strong> Wild Hunt</li>
+                <li><strong>Tuffclient dev team:</strong> Tuffclient</li>
+                <li><strong>airy-one-1:</strong> fnf</li>
+                <li><strong>Neal:</strong>Neal.fun</li>
+                <li><strong>GD Breeze dev team:</strong>GD Breeze</li>
+                <li><strong>ParrotX2:</strong>Unstable SMP videos</li>
+                <li><strong>Panzoid dev team:</strong>Panzoid</li>
+                <li><strong>3gger25:</strong> README.md</li>
+                <li><strong>3gger25:</strong> web.html</li>
+                <li><strong>3gger25:</strong> 1st.py</li>
+                <li><strong>3gger25:</strong> test.py</li>
+                <li><strong>3gger25:</strong> Game 1</li>
+                <li><strong>3gger25:</strong> Games folder</li>
+                <li><strong>3gger25:</strong> Mine! folder</li>
+                <li><strong>3gger25:</strong> Videos folder</li>
+                <li class="shoutout"><strong>ILY MOM, DAD, CHAR, ERICA, OMI, GRANDMA, MILO, JAX, UNCLE DAVID, UNCLE DON, GRANDPA, OPA</strong></li>
+            </ol>
+        </section>
+
+        <section class="feedback-section" id="feedback" aria-labelledby="feedback-title">
+            <p class="section-kicker">Help Me Imrove</p>
+            <h2 id="feedback-title">Thoughts or Opinions</h2>
+            <p>Write What You Think I Should Add, Improve,or Remove here, if you have nothing say hi I like it when people say hi</p>
+            <form action="https://formspree.io/f/mzeekqzg" method="POST">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="GITHUB USERNAME" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="_replyto" placeholder="EMAIL" required>
+                </div>
+                <div class="form-group message-group">
+                    <label for="message">Your feedback</label>
+                    <textarea id="message" name="message" placeholder="WRITE" required></textarea>
+                </div>
+                <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+                <button class="water-btn" type="submit"><span>Submit feedback <span aria-hidden="true">&rarr;</span></span><div class="liquid" aria-hidden="true"></div></button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>3gger25 · THE STASH</p>
+        <p>Im not finna lie to you i prob broke sum up in here</p>
+    </footer>
+    <script>
+        const devlog = document.querySelector("#devlog");
+        const dripEntries = document.querySelectorAll(".status-block");
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        if (devlog && dripEntries.length && !reduceMotion.matches) {
+            let lastScrollY = window.scrollY;
+            let scrollVelocity = 0;
+            let animationFrame = 0;
+            const splashArmed = new WeakSet(dripEntries);
+
+            dripEntries.forEach((entry) => {
+                entry.addEventListener("animationend", (event) => {
+                    if (event.animationName === "drip-splash") {
+                        entry.classList.remove("splashing");
+                    }
+                });
+            });
+
+            function resetDrips() {
+                dripEntries.forEach((entry) => {
+                    entry.style.removeProperty("--drip-offset");
+                    entry.style.removeProperty("--drip-stretch");
+                    entry.style.removeProperty("--drip-width");
+                    entry.classList.remove("splashing");
+                    splashArmed.add(entry);
+                });
+            }
+
+            function animateDrips() {
+                const currentScrollY = window.scrollY;
+                const scrollDelta = Math.abs(currentScrollY - lastScrollY);
+                lastScrollY = currentScrollY;
+                scrollVelocity = Math.max(scrollDelta, scrollVelocity * 0.82);
+
+                const sectionBounds = devlog.getBoundingClientRect();
+                if (sectionBounds.bottom < 0 || sectionBounds.top > window.innerHeight) {
+                    resetDrips();
+                    scrollVelocity = 0;
+                    animationFrame = 0;
+                    return;
+                }
+
+                const intensity = Math.min(scrollVelocity / 20, 1);
+                dripEntries.forEach((entry, index) => {
+                    const entryIntensity = Math.max(0, intensity - index * 0.08);
+                    entry.style.setProperty("--drip-offset", `${entryIntensity * 10}px`);
+                    entry.style.setProperty("--drip-stretch", `${1 + entryIntensity * 3.5}`);
+                    entry.style.setProperty("--drip-width", `${1 - entryIntensity * 0.18}`);
+
+                    if (entryIntensity > 0.85 && splashArmed.has(entry)) {
+                        entry.classList.add("splashing");
+                        splashArmed.delete(entry);
+                    } else if (entryIntensity < 0.35) {
+                        splashArmed.add(entry);
+                    }
+                });
+
+                if (scrollVelocity > 0.15) {
+                    animationFrame = window.requestAnimationFrame(animateDrips);
+                } else {
+                    resetDrips();
+                    animationFrame = 0;
+                }
+            }
+
+            window.addEventListener("scroll", () => {
+                if (!animationFrame) {
+                    animationFrame = window.requestAnimationFrame(animateDrips);
+                }
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
